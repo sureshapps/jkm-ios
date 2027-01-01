@@ -336,7 +336,41 @@ textarea { resize: vertical; }
 .tabs .active { background: var(--accent); }
 :root:lang(ta) .tabs a { font-size: .625rem; }
 
+.tabs a.wide-only { display: none; }
+/* Scan stands out from the other tabs: brand pink, round and raised. */
+.tabs a.scan { flex: 0 0 72px; align-self: flex-end; width: 72px; height: 72px; min-height: 72px; margin: -24px -2px -2px; padding: 0 0 2px; border-radius: 50%; background: #d1006c; color: #fff; border: 4px solid var(--ink); }
+.tabs a.scan svg { font-size: 1.5rem; }
+.tabs a.scan.active { background: #fff; color: #b0005b; border-color: #d1006c; }
+
+/* Scanner page */
+.scan-on, .scan-on body { background: var(--accent); }
+.scan-page { max-width: 560px; }
+.scan-page .round { background: var(--ink); color: #fff; }
+.scan-page .brand { background: var(--paper); padding: 2px 14px 2px 10px; border-radius: 99px; }
+.scan-lead { font-weight: 500; }
+.finder { position: relative; aspect-ratio: 1; width: 100%; max-height: 56dvh; border-radius: 28px; overflow: hidden; background: var(--panel); color: #fff; isolation: isolate; }
+.finder video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.finder[data-state=starting] video { opacity: 0; }
+.finder-frame { position: absolute; inset: 0; margin: auto; height: 68%; aspect-ratio: 1; border-radius: 26px; box-shadow: 0 0 0 100vmax rgb(23 23 25 / .42); }
+.finder-frame::before { content: ''; position: absolute; inset: -3px; border: 6px solid var(--accent); border-radius: 28px; mask: conic-gradient(#000 0 0) 0 0 / 52px 52px no-repeat, conic-gradient(#000 0 0) 100% 0 / 52px 52px no-repeat, conic-gradient(#000 0 0) 0 100% / 52px 52px no-repeat, conic-gradient(#000 0 0) 100% 100% / 52px 52px no-repeat; }
+.finder-frame::after { content: ''; position: absolute; left: 8%; right: 8%; top: 50%; height: 3px; border-radius: 3px; background: var(--accent); animation: sweep 2.4s ease-in-out infinite alternate; }
+.finder[data-state=starting] .finder-frame::after { display: none; }
+@keyframes sweep { from { top: 8%; } to { top: 91%; } }
+.finder-off { height: 100%; overflow: auto; display: grid; place-content: safe center; justify-items: center; gap: 8px; padding: 20px; text-align: center; }
+.finder-off > svg { font-size: 2rem; }
+.finder-off p { font-size: .875rem; max-width: 34ch; }
+.scan-page .torch { position: absolute; right: 14px; bottom: 14px; }
+.scan-page .torch[aria-pressed=true] { background: #fff; color: var(--ink); }
+.scan-status { text-align: center; font-weight: 700; min-height: 1.5em; margin-block: -6px; }
+.scan-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border-radius: 26px; background: var(--panel); }
+.scan-actions :focus-visible, .scan-actions label:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+.scan-actions .inset { cursor: pointer; text-align: left; position: relative; }
+.scan-actions strong { font-size: 1rem; line-height: 1.25; }
+.scan-text { flex-basis: 100%; padding: 12px; border-radius: 12px; background: var(--canvas); font-size: .8125rem; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+
 @media (max-width: 359px) {
+  .tabs a.scan { flex-basis: 60px; width: 60px; height: 64px; min-height: 64px; margin-top: -16px; }
+  :root:lang(ta) .tabs a { font-size: .5625rem; }
   :root { --gutter: 16px; }
   .pair, .stats.three { grid-template-columns: minmax(0, 1fr); }
   .tabs a { font-size: .625rem; }
@@ -362,7 +396,9 @@ textarea { resize: vertical; }
   .navbar { margin-top: -24px; padding-top: 16px; }
   .tabs { left: 16px; top: 16px; bottom: 16px; translate: none; width: 96px; flex-direction: column; border-radius: 26px; justify-content: flex-start; gap: 4px; padding: 8px; }
   .tabs-logo { display: block; margin: 10px auto 14px; }
-  .tabs a, .tabs a:first-of-type, .tabs a:last-of-type { flex: none; min-height: 72px; border-radius: 16px; font-size: .75rem; }
+  .tabs a, .tabs a:first-of-type, .tabs a:last-of-type, .tabs a.scan, .tabs a.wide-only { display: grid; flex: none; width: auto; height: auto; margin: 0; align-self: stretch; min-height: 72px; border-radius: 16px; font-size: .75rem; }
+  .tabs a.scan { border-width: 0; }
+  .refer-row { display: none; }
   .sheet { inset: 0; margin: auto; height: fit-content; border-radius: 24px; }
   .grabber { display: none; }
 }

@@ -5,7 +5,7 @@ import { useI18n } from '../i18n';
 import { HOME_CATEGORIES, SERVICES, itemIcon } from '../i18n/taxonomy';
 import { asset, selectMerchants } from '../lib/merchants';
 import { useMerchants, useNearby } from '../lib/hooks';
-import { Icon, PoweredBy, StateView } from '../components/ui';
+import { Icon, PoweredBy, Row, StateView } from '../components/ui';
 import { TopActions } from '../components/shell';
 import { useSession } from '../components/session';
 import { CategorySheet, HalalFilter, LocationRow, MerchantCard, MerchantSkeleton } from '../components/merchant';
@@ -102,7 +102,10 @@ export default function Home() {
       </div>
       <h1 className="title">{t('tagline')}</h1>
       <div className="split">
-        <Summary />
+        <div className="stack">
+          <Summary />
+          <div className="paper rows refer-row"><Row icon={faUserPlus} label={t('referTitle')} to="/referral" /></div>
+        </div>
         <div className="stack">
           <Banners />
           <section aria-labelledby="h-cat">

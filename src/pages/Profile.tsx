@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { faCamera, faCircleInfo, faClockRotateLeft, faGlobe, faQrcode, faRightFromBracket, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faCamera, faCircleInfo, faClockRotateLeft, faGlobe, faQrcode, faRightFromBracket, faUser, faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import { useI18n } from '../i18n';
 import type { Key } from '../i18n';
 import { PREVIEW, signOut, updateProfile, type Member } from '../services/account';
@@ -64,6 +64,7 @@ function Mine({ member }: { member: Member }) {
           <div className="paper rows">
             <Row icon={faQrcode} label={t('showQr')} onClick={() => setQr(true)} />
             <Row icon={faClockRotateLeft} label={t('historyTitle')} to="/reward-history" />
+            <Row icon={faUserPlus} label={t('referTitle')} to="/referral" />
             <Row icon={faGlobe} label={t('language')} onClick={() => setLang(true)} />
             <Row icon={faRightFromBracket} label={t('logout')} danger onClick={() => setAsk(true)} />
           </div>

@@ -9,6 +9,7 @@ import Home from './pages/Home';
 
 const Stores = lazy(() => import('./pages/Stores'));
 const Merchant = lazy(() => import('./pages/Merchant'));
+const Scan = lazy(() => import('./pages/Scan'));
 const Services = lazy(() => import('./pages/Services'));
 const Vouchers = lazy(() => import('./pages/Vouchers'));
 const Profile = lazy(() => import('./pages/Profile'));
@@ -55,6 +56,7 @@ export default function App() {
                   <Route index element={<Home />} />
                   <Route path="all_stores" element={lazyEl(<Stores />)} />
                   <Route path="details/:id" element={lazyEl(<Merchant />)} />
+                  <Route path="scan" element={lazyEl(<Scan />)} />
                   <Route path="categories" element={lazyEl(<Services />)} />
                   <Route path="promotions" element={lazyEl(<Vouchers />)} />
                   <Route path="giveaway" element={lazyEl(<Giveaway />)} />

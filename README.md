@@ -24,6 +24,7 @@ Paths match the live site, so existing shared links and referral links keep work
 | `/` | Home | Yes |
 | `/all_stores` | Store list with search, category, halal and distance | Yes |
 | `/details/:id` | Store details, hours, maps and reviews | Yes |
+| `/scan` | QR scanner. Opens JomKumpul store and referral codes, and asks before any outside link | Yes |
 | `/categories` | Services | Yes |
 | `/promotions` | My vouchers, and the terms | Terms only |
 | `/giveaway`, `/referral`, `/notifications`, `/reward-history`, `/customer_profile` | Member pages | Login prompt |

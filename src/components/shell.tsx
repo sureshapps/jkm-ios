@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router';
-import { faBell, faCheck, faCloudArrowDown, faGift, faGlobe, faHouse, faTicket, faUser, faUserPlus } from '@fortawesome/free-solid-svg-icons';
+import { faBell, faCheck, faCloudArrowDown, faGift, faGlobe, faHouse, faQrcode, faTicket, faUser, faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import { LANGUAGES, useI18n } from '../i18n';
 import { asset } from '../lib/merchants';
 import { useOnline } from '../lib/hooks';
@@ -11,8 +11,10 @@ import type { Key } from '../i18n';
 const TABS = [
   { to: '/', icon: faHouse, key: 'home' },
   { to: '/promotions', icon: faTicket, key: 'vouchers' },
+  { to: '/scan', icon: faQrcode, key: 'scan', cls: 'scan' },
   { to: '/giveaway', icon: faGift, key: 'giveaway' },
-  { to: '/referral', icon: faUserPlus, key: 'refer' },
+  // On phones Refer opens from Home and Profile, which keeps Scan in the exact middle.
+  { to: '/referral', icon: faUserPlus, key: 'refer', cls: 'wide-only' },
   { to: '/customer_profile', icon: faUser, key: 'profile' },
 ] as const;
 
@@ -50,7 +52,7 @@ export function Shell() {
         <nav className="tabs" aria-label="JomKumpul">
           <img className="tabs-logo" src={asset('img/tag.webp')} alt="" width={56} height={56} />
           {TABS.map((tab) => (
-            <NavLink key={tab.to} to={tab.to} end={tab.to === '/'}>
+            <NavLink key={tab.to} to={tab.to} end={tab.to === '/'} className={({ isActive }) => `${'cls' in tab ? tab.cls : ''}${isActive ? ' active' : ''}`}>
               <Icon icon={tab.icon} /><span>{t(tab.key)}</span>
             </NavLink>
           ))}

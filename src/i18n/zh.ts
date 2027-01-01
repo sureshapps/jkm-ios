@@ -33,5 +33,6 @@ export const zh: Dict = {
   eRequired: '请填写此栏。', eEmail: '请输入有效邮箱，例如 name@example.com。', ePassword: '请至少使用 6 个字符。', eMatch: '两次输入的密码不一致。', eMobile: '请输入有效的手机号码（9 至 12 位数字）。', eStorage: '此设备无法保存更改。请清理空间后重试。',
   welcome: '欢迎加入 JomKumpul', welcomeBody: '您的账号已准备好。找一家商店，开始集分吧。', signedIn: '您已登录', signedOut: '您已退出登录',
   gVouchers: '您的优惠券都在这里', gGiveaway: '参加我们的赠品活动', gRefer: '邀请朋友赚积分', gProfile: '您的 JomKumpul 资料', gNotif: '不错过任何优惠', gHistory: '查看您赚到的每一分', gateBody: '登录或注册即可使用此页面，完全免费。',
+  scan: '扫码', scanTitle: '扫描二维码', scanBody: '将相机对准 JomKumpul 二维码。', scanCamera: '相机画面', scanLooking: '正在寻找二维码', camStarting: '正在启动相机', camDenied: '相机已关闭', camDeniedBody: '请在浏览器设置中允许使用相机，或选择二维码照片。', camMissing: '找不到相机', camMissingBody: '请使用带相机的设备，或选择二维码照片。', torch: '手电筒', scanPhoto: '选择照片', scanLogin: '登录查看我的码', scanNone: '照片中没有找到二维码。', scanResult: '扫描结果', scanAgain: '再次扫描', scanPay: '这是付款码', scanPayBody: '此应用尚未连接二维码付款。请使用您的银行或电子钱包应用。', scanMember: '这是会员码', scanMemberBody: '店员在店内扫描此码，为会员加积分。', scanLink: '此链接不属于 JomKumpul', scanLinkBody: '它将前往 {host}。请仅在信任时打开。', scanOpen: '打开链接', scanText: '不是 JomKumpul 二维码', scanTextBody: '此二维码只包含文字。',
   notFound: '找不到页面', notFoundBody: '此页面不存在或已移动。', goHome: '回首页', crash: '出了点问题', crashBody: '请重新加载应用。', reload: '重新加载',
 };
