@@ -124,7 +124,7 @@ export default function ScanPage() {
 
   return (
     <div className="page scan-page">
-      <Utility />
+      <Utility white />
       <h1 className="title">{t('scanTitle')}</h1>
       <p className="scan-lead">{t('scanBody')}</p>
       <div className="finder" data-state={cam}>

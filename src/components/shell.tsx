@@ -91,9 +91,9 @@ export function TopActions() {
   );
 }
 
-export const Utility = () => (
+export const Utility = ({ white }: { white?: boolean }) => (
   <div className="utility">
-    <Link className="brand" to="/"><img src={asset('img/logo.webp')} alt="JomKumpul" width={142} height={38} /></Link>
+    <Link className="brand" to="/"><img src={asset(white ? 'img/logo-white.webp' : 'img/logo.webp')} alt="JomKumpul" width={white ? 154 : 142} height={white ? 35 : 38} /></Link>
     <span className="utility-end"><TopActions /></span>
   </div>
 );
