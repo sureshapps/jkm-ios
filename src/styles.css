@@ -123,7 +123,7 @@ main[data-nav=POP] > .page { animation: pop .3s var(--ease); }
 .banner-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; overscroll-behavior-x: contain; }
 .banner-track::-webkit-scrollbar, .pills::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
 .banner-track a { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
-.banner-track a:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.banner-track a:focus-visible { outline-offset: -4px; outline-color: var(--ink); }
 .banner-track img { width: 100%; aspect-ratio: 1950 / 800; object-fit: cover; }
 .dots { display: flex; justify-content: center; margin-bottom: -12px; }
 .dots button { width: 44px; height: 44px; display: grid; place-items: center; }
