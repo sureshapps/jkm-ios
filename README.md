@@ -27,6 +27,7 @@ Paths match the live site, so existing shared links and referral links keep work
 | `/scan` | QR scanner. Opens JomKumpul store and referral codes, and asks before any outside link | Yes |
 | `/categories` | Services | Yes |
 | `/promotions` | My vouchers, and the terms | Terms only |
+| `/promotions/:id` | One voucher: picture, checkout QR, terms, used and expired states | Login prompt |
 | `/giveaway`, `/referral`, `/notifications`, `/reward-history`, `/customer_profile` | Member pages | Login prompt |
 | `/customer_login`, `/customer_register`, `/password-reset` | Account access | Yes |
 

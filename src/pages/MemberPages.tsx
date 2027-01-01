@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useSearchParams, Link } from 'react-router';
 import { faBell, faCommentSms, faCopy, faShareNodes } from '@fortawesome/free-solid-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
@@ -74,7 +75,12 @@ export function ReferralPage() {
           <section className="paper pad">
             <div className="section-head"><h2 className="group-title">{t('referredUsers')}</h2><span className="badge">{t('users', { n: r.users.length })}</span></div>
             <p className="muted">{t('referredBody')}</p>
-            {r.users.length ? <ul className="plain">{r.users.map((u) => <li key={u.name + u.joined}><strong>{u.name}</strong><span>{f.time(u.joined)}</span></li>)}</ul> : <StateView mascot="love" title={t('noReferred')} body={t('noReferredBody')}><button type="button" className="btn outline" onClick={share}>{t('shareMore')}</button></StateView>}
+            {r.users.length ? <ul className="plain">{r.users.map((u) => (
+              <li key={u.mobile + u.joined} className="friend">
+                <div><strong>{u.name}</strong><span>{u.mobile}</span><span>{f.time(u.joined)}</span></div>
+                <dl><div><dt>{t('status')}</dt><dd>{t('registered')}</dd></div><div><dt>{t('payment')}</dt><dd>{t(u.paying ? 'payOn' : 'payOff')}</dd></div><div><dt>{t('reward')}</dt><dd>{f.points(u.reward)} {t('pts')}</dd></div></dl>
+              </li>
+            ))}</ul> : <StateView mascot="love" title={t('noReferred')} body={t('noReferredBody')}><button type="button" className="btn outline" onClick={share}>{t('shareMore')}</button></StateView>}
           </section>
         </div>
       </div>
@@ -102,12 +108,15 @@ export function NotificationsPage() {
   );
 }
 
+/** The live app also shows 20 entries at a time. */
+const PAGE = 20;
 type Kind = 'all' | 'open' | 'close' | 'redeemed';
 export function HistoryPage() {
   const { t } = useI18n();
   const { member } = useSession();
   const f = useFormat();
   const [params, setParams] = useSearchParams();
+  const [shown, setShown] = useState(PAGE);
   if (!member) return <Gate back title="historyTitle" head="gHistory" mascot="celebrate" />;
   const raw = params.get('type');
   const kind: Kind = raw === 'open' || raw === 'close' || raw === 'redeemed' ? raw : 'all';
@@ -120,14 +129,15 @@ export function HistoryPage() {
       <dl className="stats three">
         <div><dt>{t('openPoints')}</dt><dd>{f.points(member.openPoints)}</dd></div><div><dt>{t('closePoints')}</dt><dd>{f.points(member.closedPoints)}</dd></div><div><dt>{t('totalPoints')}</dt><dd>{f.points(member.openPoints + member.closedPoints)}</dd></div>
       </dl>
-      <Segmented<Kind> label={t('historyTitle')} value={kind} onChange={(k) => setParams(k === 'all' ? {} : { type: k }, { replace: true })} options={[{ id: 'all', label: t('all') }, { id: 'open', label: t('openPoints') }, { id: 'close', label: t('closePoints') }, { id: 'redeemed', label: t('redeemed') }]} />
-      {list.length ? <ul className="history">{list.map((h) => (
+      <Segmented<Kind> label={t('historyTitle')} value={kind} onChange={(k) => { setShown(PAGE); setParams(k === 'all' ? {} : { type: k }, { replace: true }); }} options={[{ id: 'all', label: t('all') }, { id: 'open', label: t('openPoints') }, { id: 'close', label: t('closePoints') }, { id: 'redeemed', label: t('redeemed') }]} />
+      {list.length ? <ul className="history">{list.slice(0, shown).map((h) => (
         <li key={h.id} className="paper">
-          <div><Link to={`/details/${h.merchantId}`}><strong>{h.merchant}</strong></Link><span className="muted">{f.time(h.at)}</span></div>
-          <div className="amount"><strong>{h.type === 'redeemed' ? '-' : '+'}{f.points(h.points)} {t('pts')}</strong><span className="badge">{name[h.type]}{h.type !== 'redeemed' && ` · ${t('available')}`}</span></div>
-          <dl>{h.paid !== null && <div><dt>{t('paid')}</dt><dd>RM {h.paid.toFixed(2)}</dd></div>}<div><dt>{t('bill')}</dt><dd>{h.bill}</dd></div></dl>
+          <div><Link to={`/details/${h.merchantId}`}><strong>{h.merchant}</strong></Link><span className="muted">{f.time(h.at)}{h.type === 'redeemed' && ` · ${t('redemption')}`}</span></div>
+          <div className={`amount${h.type === 'redeemed' ? ' spent' : ''}`}><strong>{h.type === 'redeemed' ? '-' : '+'}{f.points(h.points)} {t('pts')}</strong><span className="badge">{name[h.type]}{h.type !== 'redeemed' && ` · ${t(h.used ? 'redeemed' : 'available')}`}</span></div>
+          <dl>{h.paid !== null && <div><dt>{t('paid')}</dt><dd>RM {h.paid.toFixed(2)}</dd></div>}{h.rule && <div><dt>{t('rule')}</dt><dd>RM 1.00 = {f.points(h.rule)} {t('pts')}</dd></div>}{h.value !== undefined && <div><dt>{t('value')}</dt><dd>RM {h.value.toFixed(2)}</dd></div>}<div><dt>{t('bill')}</dt><dd>{h.bill}</dd></div></dl>
         </li>
       ))}</ul> : <div className="paper"><StateView mascot="deadpan" title={t('noHistory')} body={t('noHistoryBody')}><Link className="btn primary" to="/all_stores">{t('findStores')}</Link></StateView></div>}
+      {list.length > shown && <button type="button" className="btn outline wide" onClick={() => setShown(shown + PAGE)}>{t('showMore')}</button>}
       <PoweredBy />
     </div>
   );

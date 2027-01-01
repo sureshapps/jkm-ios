@@ -253,7 +253,25 @@ textarea { resize: vertical; }
 .date { display: grid; gap: 6px; font-weight: 700; font-size: .875rem; }
 .date input { font-weight: 400; }
 .voucher-view { display: grid; gap: 8px; text-align: center; justify-items: center; }
-.voucher-view img { border-radius: 16px; }
+.voucher-view img { border-radius: 16px; max-width: 100%; height: auto; }
+.vouchers { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.vouchers > li { display: grid; }
+.voucher { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 10px 16px; background: var(--paper); border-radius: 22px; overflow-wrap: anywhere; }
+.voucher > :not(.voucher-pic) { margin-inline: 6px; }
+.voucher > .display { font-size: 1.75rem; margin-top: 6px; }
+.voucher-pic { position: relative; display: block; width: 100%; aspect-ratio: 2; border-radius: 16px; overflow: hidden; background: var(--accent); }
+.voucher-pic > img { width: 100%; height: 100%; object-fit: cover; }
+.voucher-pic > .badge { position: absolute; top: 10px; right: 10px; background: var(--ink); color: #fff; }
+.voucher-pic > .round { position: absolute; right: 10px; bottom: 10px; background: var(--ink); color: #fff; }
+.voucher-blank { display: grid; place-items: center; height: 100%; font-size: 3rem; }
+.voucher:not([data-status=active]) .voucher-pic > :is(img, .voucher-blank) { filter: grayscale(1); }
+.voucher:not([data-status=active]) .voucher-pic { background: var(--line); }
+.voucher-name { font-weight: 700; font-size: 1.0625rem; line-height: 1.35; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; }
+.voucher-foot { align-self: stretch; margin-top: auto !important; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: .8125rem; font-weight: 600; }
+.voucher.full { gap: 10px; padding-bottom: 20px; }
+.voucher-qr { display: grid; justify-items: center; gap: 14px; }
+.stats dd.small { font-family: inherit; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
 
 /* Lists and stats */
 .rows .row + .row { border-top: 1px solid var(--line); }
@@ -281,13 +299,20 @@ textarea { resize: vertical; }
 .history li > div { display: grid; gap: 4px; align-content: start; }
 .history a { display: block; padding-block: 10px; margin-block: -10px; line-height: 1.3; }
 .amount { justify-items: end; text-align: right; }
-.amount strong { color: var(--good); font-size: 1.0625rem; white-space: nowrap; }
+.amount.spent strong { color: var(--ink); }
+.amount:not(.spent) strong { color: var(--good); }
+.amount strong { font-size: 1.0625rem; white-space: nowrap; }
 .history dl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .8125rem; }
 .history dl div { display: flex; gap: 6px; }
 .history dt { color: var(--muted); }
 .history dd { font-weight: 600; overflow-wrap: anywhere; }
 .plain li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
 .plain span { font-size: .8125rem; color: var(--muted); }
+.plain .friend { gap: 8px; }
+.friend > div { display: grid; gap: 2px; }
+.friend dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: .8125rem; }
+.friend dt { color: var(--muted); }
+.friend dd { font-weight: 700; }
 .link-box { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; padding: 0 4px; }
 .link-box input { color: var(--ink); text-overflow: ellipsis; }
 .share { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -368,6 +393,8 @@ textarea { resize: vertical; }
 .scan-text { flex-basis: 100%; padding: 12px; border-radius: 12px; background: var(--canvas); font-size: .8125rem; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
 
 @media (max-width: 359px) {
+  .history li { grid-template-columns: minmax(0, 1fr); }
+  .history .amount { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .tabs a.scan { flex-basis: 60px; width: 60px; height: 64px; min-height: 64px; margin-top: -16px; }
   :root:lang(ta) .tabs a { font-size: .5625rem; }
   :root { --gutter: 16px; }

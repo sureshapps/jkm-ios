@@ -6,19 +6,25 @@
  * the JomKumpul API and set PREVIEW to false. Passwords are checked for shape and then dropped. They are never stored.
  */
 import { read, write } from '../lib/storage';
+import * as preview from './sample';
 
 export const PREVIEW = true;
 /** The one login of the preview. It opens sample data on the device and is not a real account. */
 export const DEMO = { email: 'user@user.com', password: '123456' };
 
-export type PointsEntry = { id: string; merchantId: number; merchant: string; at: string; points: number; type: 'open' | 'closed' | 'redeemed'; paid: number | null; bill: string };
-export type Voucher = { id: string; title: string; merchant: string; status: 'active' | 'used' | 'expired'; expires: string; image: string | null };
+export type PointsEntry = { id: string; merchantId: number; merchant: string; at: string; points: number; type: 'open' | 'closed' | 'redeemed'; paid: number | null; bill: string; /** Points earned per RM 1.00. */ rule?: number; /** RM value of redeemed points. */ value?: number; /** Earned points that were spent since. */ used?: boolean };
+export type Voucher = {
+  id: string; title: string; body: string; merchant: string; merchantId: number | null; /** Such as "RM 10.00" or "50%". */ discount: string;
+  status: 'active' | 'used' | 'expired'; /** Last valid day in Malaysia, as YYYY-MM-DD. */ expires: string; image: string | null; terms: string[]; /** What the store scans. */ code: string;
+};
+/** An active voucher turns into an expired one by itself at the end of its last day. */
+export const voucherStatus = (v: Voucher, now = Date.now()): Voucher['status'] => (v.status === 'active' && Date.parse(`${v.expires.slice(0, 10)}T23:59:59+08:00`) < now ? 'expired' : v.status);
 export type Notice = { id: string; title: string; body: string; at: string };
 export type Giveaway = { id: string; title: string; body: string; image: string | null };
 export type Member = {
   name: string; email: string; mobile: string; avatar: string | null; referralCode: string; openPoints: number; closedPoints: number;
   history: PointsEntry[]; vouchers: Voucher[]; notices: Notice[]; giveaways: Giveaway[];
-  referral: { clicks: number; registered: number; activated: number; payers: number; earned: number; pending: number; users: { name: string; joined: string }[] };
+  referral: { clicks: number; registered: number; activated: number; payers: number; earned: number; pending: number; users: { name: string; mobile: string; joined: string; paying: boolean; reward: number }[] };
 };
 export type ProfileInput = Pick<Member, 'name' | 'email' | 'mobile' | 'avatar'>;
 
@@ -30,15 +36,13 @@ const blank = (): Omit<Member, 'name' | 'email' | 'mobile'> => ({
 const sample = (): Member => ({
   ...blank(),
   name: 'User', email: DEMO.email, mobile: '0100000000', openPoints: 120,
-  history: [
-    { id: 's1', merchantId: 1, merchant: 'JOM KUMPUL (M) SDN BHD', at: '2026-11-05T17:54:00+08:00', points: 100, type: 'open', paid: 3, bill: 'JK20261105175400SAMPLE01' },
-    { id: 's2', merchantId: 1, merchant: 'JOM KUMPUL (M) SDN BHD', at: '2026-11-05T17:46:00+08:00', points: 20, type: 'open', paid: 1, bill: 'JK20261105174600SAMPLE02' },
-  ],
+  history: preview.history, vouchers: preview.vouchers, referral: preview.referral,
 });
 
-const KEY = 'user';
+const KEY = 'user.2';
 // Sign-ins saved by earlier preview builds are removed, so an old name or email never shows up again.
 write('member', null);
+write('user', null);
 function persist(m: Member) {
   if (!write(KEY, m)) throw new Error('storage');
   return m;

@@ -8,7 +8,7 @@ export type Scan =
   | { kind: 'link'; url: string; host: string }
   | { kind: 'text'; text: string };
 
-const PATHS = /^\/(all_stores|categories|promotions|giveaway|referral|notifications|reward-history|customer_profile|customer_login|customer_register|password-reset)?\/?$/;
+const PATHS = /^\/(all_stores|categories|promotions(?:\/[\w-]+)?|giveaway|referral|notifications|reward-history|customer_profile|customer_login|customer_register|password-reset)?\/?$/;
 
 /** Decides what a scanned code means. Nothing outside JomKumpul ever opens by itself. */
 export function readCode(raw: string): Scan {
