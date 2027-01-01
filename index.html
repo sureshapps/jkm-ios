@@ -12,9 +12,53 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" href="%BASE_URL%icons/favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="%BASE_URL%img/splash.webp" fetchpriority="high" />
+    <style>
+      /* Splash. It lives here so it shows before the app code has loaded. */
+      html.splash { overflow: hidden; }
+      #splash { display: none; }
+      .splash #splash { position: fixed; inset: 0; z-index: 9999; display: block; overflow: hidden; background: #f4f0e7; cursor: pointer; transition: opacity .3s; }
+      .splash #splash.out { opacity: 0; }
+      /* The artwork sits in the middle 64% of the picture, so the width also follows the screen height. Only blank space is ever cut. */
+      #splash img { width: min(100vw, 57vh, 560px); width: min(100vw, 57dvh, 560px); height: auto; max-width: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -48%); -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+      @media (prefers-reduced-motion: reduce) { .splash #splash { transition: none; } }
+    </style>
+    <script>
+      // Once each time the app is opened, not on every refresh.
+      try {
+        if (!sessionStorage.getItem('jk.splash')) document.documentElement.classList.add('splash');
+        sessionStorage.setItem('jk.splash', '1');
+      } catch (e) { /* storage is blocked: go straight to the app */ }
+    </script>
   </head>
   <body>
+    <div id="splash"><img src="%BASE_URL%img/splash.webp" alt="Welcome to JomKumpul. Shop, earn points, and enjoy rewards." width="757" height="2076" /></div>
     <div id="root"></div>
+    <script>
+      (function () {
+        var html = document.documentElement, el = document.getElementById('splash'), root = document.getElementById('root');
+        if (!html.classList.contains('splash')) return el.remove();
+        var img = el.firstElementChild, timer, ended = false;
+        root.inert = true;
+        function end() {
+          if (ended) return;
+          ended = true;
+          clearTimeout(timer);
+          removeEventListener('keydown', key);
+          root.inert = false;
+          el.className = 'out';
+          setTimeout(function () { html.classList.remove('splash'); el.remove(); }, 300);
+        }
+        function key(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') end(); }
+        // Five seconds, counted from when the picture is visible. A slow or broken picture never blocks the app.
+        function start() { clearTimeout(timer); timer = setTimeout(end, 5000); }
+        timer = setTimeout(end, 8000);
+        if (img.complete) img.naturalWidth ? start() : end();
+        else { img.onload = start; img.onerror = end; }
+        el.onclick = end;
+        addEventListener('keydown', key);
+      })();
+    </script>
     <noscript>JomKumpul needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

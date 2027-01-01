@@ -39,3 +39,7 @@ Paths match the live site, so existing shared links and referral links keep work
 ## Before real members use it
 
 `src/services/account.ts` is the one place to connect the JomKumpul API: login, Google login, registration, password reset (the live form also has a captcha), profile, points history, vouchers, giveaways, referrals and notifications. Posting reviews goes in `src/services/reviews.ts`. Set `PREVIEW` to `false` once they are connected, which removes the preview notices.
+
+## Splash screen
+
+`index.html` shows `public/img/splash.webp` for 5 seconds each time the app is opened. A tap or the Escape key skips it. A refresh does not show it again.
