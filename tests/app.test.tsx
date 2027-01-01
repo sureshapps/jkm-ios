@@ -18,7 +18,7 @@ describe('translations', () => {
 });
 describe('account', () => {
   it('signs in, edits, and signs out', async () => {
-    const m = await account.signIn('a@b.co');
+    const m = await account.signIn(account.DEMO.email, account.DEMO.password);
     expect(m.openPoints).toBe(m.history.filter((h) => h.type === 'open').reduce((s, h) => s + h.points, 0));
     await account.updateProfile(m, { ...m, name: 'New' });
     expect(account.currentMember()?.name).toBe('New');

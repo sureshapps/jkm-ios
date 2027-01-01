@@ -34,7 +34,7 @@ Paths match the live site, so existing shared links and referral links keep work
 
 - **Merchants:** a copy of the public store pages in `public/data/merchants.json`. Run `npm run sync:merchants` to refresh it.
 - **Reviews:** read live from `https://db.jomkumpul.com/api/store-reviews/:id`. Set `VITE_API_URL` to use another server.
-- **Accounts:** preview only. `src/services/account.ts` keeps a sample member on the device. It never stores passwords.
+- **Accounts:** preview only. `src/services/account.ts` keeps a sample member on the device. Login with `user@user.com` and `123456`. It never stores passwords.
 
 ## Before real members use it
 

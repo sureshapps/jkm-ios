@@ -29,7 +29,7 @@ export const zh: Dict = {
   photoHint: '点击图片更换头像。', photoBad: '无法读取该图片文件。', details: '您的资料', name: '姓名', email: '电子邮箱', mobile: '手机号码', password: '密码', retype: '再次输入密码', newPassword: '新密码', optional: '选填', save: '保存更改', saved: '资料已保存', logout: '退出登录', logoutAsk: '要退出 JomKumpul 吗？', account: '账号',
   emailHint: '输入您的邮箱', passwordHint: '输入您的密码', nameHint: '输入您的姓名', mobileHint: '输入您的手机号码', retypeHint: '再次输入密码', referralCode: '推荐码', referralHint: '输入推荐码',
   showPw: '显示密码', hidePw: '隐藏密码', or: '或', google: '使用 Google 继续', forgot: '忘记密码', noAccount: '还没有账号？', haveAccount: '已有账号？', register: '注册', loginBody: '欢迎回来，您的积分在等您。', registerBody: '免费加入，开始集分。', forgotBody: '输入您的邮箱，我们会帮您重设密码。', submit: '提交',
-  preview: '预览版：账号尚未连接 JomKumpul 服务器。任何邮箱加 6 位或以上密码都会打开示例会员。请勿使用您的真实密码。', previewProfile: "预览版：更改只保存在此设备上。连接 JomKumpul 服务器后才能更改密码。", previewReset: '预览版：连接 JomKumpul 服务器之前不会发送邮件。', resetDone: '请求已检查', resetDoneBody: '表单运作正常。连接 JomKumpul 服务器后才会发送重设邮件。',
+  preview: '预览版：账号尚未连接 JomKumpul 服务器。注册信息只保存在此设备上。请勿使用您的真实密码。', previewLogin: '预览版：账号尚未连接 JomKumpul 服务器。请使用 user@user.com 和密码 123456 登录。', eLogin: '邮箱或密码错误，请重试。', previewProfile: "预览版：更改只保存在此设备上。连接 JomKumpul 服务器后才能更改密码。", previewReset: '预览版：连接 JomKumpul 服务器之前不会发送邮件。', resetDone: '请求已检查', resetDoneBody: '表单运作正常。连接 JomKumpul 服务器后才会发送重设邮件。',
   eRequired: '请填写此栏。', eEmail: '请输入有效邮箱，例如 name@example.com。', ePassword: '请至少使用 6 个字符。', eMatch: '两次输入的密码不一致。', eMobile: '请输入有效的手机号码（9 至 12 位数字）。', eStorage: '此设备无法保存更改。请清理空间后重试。',
   welcome: '欢迎加入 JomKumpul', welcomeBody: '您的账号已准备好。找一家商店，开始集分吧。', signedIn: '您已登录', signedOut: '您已退出登录',
   gVouchers: '您的优惠券都在这里', gGiveaway: '参加我们的赠品活动', gRefer: '邀请朋友赚积分', gProfile: '您的 JomKumpul 资料', gNotif: '不错过任何优惠', gHistory: '查看您赚到的每一分', gateBody: '登录或注册即可使用此页面，完全免费。',

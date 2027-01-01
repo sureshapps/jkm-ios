@@ -57,8 +57,8 @@ function useEnter() {
       nav(to, { replace: true });
       setMember(m);
       toast(t('signedIn'));
-    } catch {
-      toast(t('eStorage'), 'bad');
+    } catch (e) {
+      toast(t((e as Error).message === 'login' ? 'eLogin' : 'eStorage'), 'bad');
     }
   };
 }
@@ -72,8 +72,8 @@ export function Login() {
   if (member) return <Navigate to={from} replace />;
   return (
     <Frame title={t('login')} sub={t('loginBody')}>
-      <form ref={form.ref} className="form" noValidate onSubmit={form.submit((f) => enter(signIn(f.email.trim()), from))}>
-        <Note k="preview" />
+      <form ref={form.ref} className="form" noValidate onSubmit={form.submit((f) => enter(signIn(f.email.trim(), f.password), from))}>
+        <Note k="previewLogin" />
         <Field label={t('email')} type="email" autoComplete="username" placeholder={t('emailHint')} required {...form.bind('email')} />
         <Field label={t('password')} type="password" autoComplete="current-password" placeholder={t('passwordHint')} required {...form.bind('password')} />
         <Link className="link end" to="/password-reset">{t('forgot')}</Link>

@@ -8,6 +8,8 @@
 import { read, write } from '../lib/storage';
 
 export const PREVIEW = true;
+/** The one login of the preview. It opens sample data on the device and is not a real account. */
+export const DEMO = { email: 'user@user.com', password: '123456' };
 
 export type PointsEntry = { id: string; merchantId: number; merchant: string; at: string; points: number; type: 'open' | 'closed' | 'redeemed'; paid: number | null; bill: string };
 export type Voucher = { id: string; title: string; merchant: string; status: 'active' | 'used' | 'expired'; expires: string; image: string | null };
@@ -27,21 +29,24 @@ const blank = (): Omit<Member, 'name' | 'email' | 'mobile'> => ({
 /** Same balances and activity as the reference member in the live app, without that member's personal details. */
 const sample = (): Member => ({
   ...blank(),
-  name: 'JomKumpul Member', email: 'member@example.com', mobile: '0100000000', openPoints: 120,
+  name: 'User', email: DEMO.email, mobile: '0100000000', openPoints: 120,
   history: [
     { id: 's1', merchantId: 1, merchant: 'JOM KUMPUL (M) SDN BHD', at: '2026-11-05T17:54:00+08:00', points: 100, type: 'open', paid: 3, bill: 'JK20261105175400SAMPLE01' },
     { id: 's2', merchantId: 1, merchant: 'JOM KUMPUL (M) SDN BHD', at: '2026-11-05T17:46:00+08:00', points: 20, type: 'open', paid: 1, bill: 'JK20261105174600SAMPLE02' },
   ],
 });
 
-const KEY = 'member';
+const KEY = 'user';
+// Sign-ins saved by earlier preview builds are removed, so an old name or email never shows up again.
+write('member', null);
 function persist(m: Member) {
   if (!write(KEY, m)) throw new Error('storage');
   return m;
 }
 export const currentMember = () => read<Member | null>(KEY, null);
-export async function signIn(email: string): Promise<Member> {
-  return persist({ ...sample(), email });
+export async function signIn(email: string, password: string): Promise<Member> {
+  if (email.toLowerCase() !== DEMO.email || password !== DEMO.password) throw new Error('login');
+  return persist(sample());
 }
 export async function signInWithGoogle(): Promise<Member> {
   return persist(sample());
